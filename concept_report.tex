@@ -17,34 +17,31 @@
   citecolor=black
 }
 
-\title{Concept Report: Non-Intrusive In-Video Object Advertising}
+\title{Non-Intrusive In-Video Object Advertising}
 \author{Concept Proposal}
 \date{\today}
 
 \begin{document}
 \maketitle
 
-\begin{abstract}
-Traditional video advertising often interrupts viewing through pre-roll, mid-roll, or pop-up formats, which can reduce audience attention and satisfaction. This concept report proposes an alternative: placing advertisements on suitable objects already present inside video content, such as posters, billboards, screens, cups, or packaging, without pausing or interrupting playback. The goal is to make advertising context-aware and visually integrated while preserving the continuity of the show. The report outlines the concept, a possible system pipeline, expected benefits, and key technical, ethical, and user-experience constraints.
-\end{abstract}
+\section{Intro}
+This concept proposes placing advertisements on suitable objects already present inside video content—such as posters, billboards, screens, cups, or packaging—without pausing or interrupting playback. The goal is to make advertising context-aware and visually integrated while preserving the continuity of the show.
 
-\section{Introduction and Motivation}
-Video platforms rely on advertising, but interruptive ads create a trade-off between revenue and viewer experience. When an ad breaks the narrative flow, users may skip content, install ad blockers, or disengage from the platform. At the same time, many video scenes already contain physical or digital surfaces where branded content could appear naturally.
+\section{Problem Statement}
+Traditional video advertising often interrupts viewing through pre-roll, mid-roll, or pop-up formats, which can reduce audience attention and satisfaction. Studies indicate that interruptive ads create a trade-off between revenue and viewer experience, with users potentially skipping content, installing ad blockers, or disengaging from the platform~\cite{ad_interrupt_2020, viewer_engagement_2021}. Meanwhile, many video scenes already contain physical or digital surfaces where branded content could appear naturally, representing untapped advertising inventory.
 
-The proposed idea is to show ads inside existing video objects rather than around or over the video. For example, a blank wall poster in a scene could display a movie promotion, a tabletop cup could carry a brand label, or a background screen could show a relevant product message. The advertisement becomes part of the scene composition, allowing the story to continue without interruption.
+\section{Objective}
+The objective is to develop a system for non-intrusive in-video object advertising that dynamically selects appropriate objects in video frames and renders ads on those objects in a way that matches the scene's geometry, lighting, and motion, without stopping playback, displaying overlays on important action, or replacing narrative-critical elements.
 
-\section{Proposed Concept}
-The core concept is \emph{in-scene object advertising}: dynamically selecting an appropriate object in a video frame and rendering an ad on that object in a way that matches the scene's geometry, lighting, and motion. The system would not stop playback, display overlays on top of important action, or replace narrative-critical elements.
-
-The concept has three design principles:
-\begin{itemize}[leftmargin=*]
-  \item \textbf{Continuity:} The video continues playing normally; no pause, skip gate, or separate ad break is introduced.
-  \item \textbf{Context fit:} Ads are placed only on objects and surfaces where promotional content would plausibly appear.
-  \item \textbf{Viewer control:} Placement rules should avoid sensitive scenes, misleading manipulation, and excessive visual clutter.
-\end{itemize}
-
-\section{System Overview}
-A practical implementation would combine computer vision, ad selection, and rendering. Figure~\ref{fig:pipeline} shows a high-level pipeline.
+\section{Methodology}
+A practical implementation would combine computer vision, ad selection, and rendering. The conceptual pipeline consists of the following stages:
+\begin{enumerate}[leftmargin=*]
+  \item \textbf{Scene understanding:} Detect candidate objects or surfaces using computer vision models. Useful candidates include flat surfaces, screens, containers, and signage areas.
+  \item \textbf{Tracking:} Track the selected region across frames so the ad remains stable during camera motion and object movement.
+  \item \textbf{Ad selection:} Choose an ad based on context, audience rules, brand safety, and available placement area.
+  \item \textbf{Compositing:} Insert the ad with perspective correction, color blending, occlusion handling, and lighting adjustment so it appears natural.
+  \item \textbf{Delivery:} Render the final stream or device-side overlay in real time or during preprocessing, depending on platform constraints.
+\end{enumerate}
 
 \begin{figure}[h]
 \centering
@@ -70,19 +67,22 @@ A practical implementation would combine computer vision, ad selection, and rend
 \label{fig:pipeline}
 \end{figure}
 
-\noindent The main stages are:
-\begin{enumerate}[leftmargin=*]
-  \item \textbf{Scene understanding:} Detect candidate objects or surfaces using computer vision models. Useful candidates include flat surfaces, screens, containers, and signage areas.
-  \item \textbf{Tracking:} Track the selected region across frames so the ad remains stable during camera motion and object movement.
-  \item \textbf{Ad selection:} Choose an ad based on context, audience rules, brand safety, and available placement area.
-  \item \textbf{Compositing:} Insert the ad with perspective correction, color blending, occlusion handling, and lighting adjustment so it appears natural.
-  \item \textbf{Delivery:} Render the final stream or device-side overlay in real time or during preprocessing, depending on platform constraints.
-\end{enumerate}
+\section{Architecture \& Model}
+The system architecture consists of five modular components working in sequence: (1) a computer vision detector for object/surface identification, (2) a tracking module for consistent region localization across frames, (3) a policy engine for ad selection governed by brand-safety and contextual rules, (4) a rendering/compositing module for perspective-correct insertion with lighting and occlusion handling, and (5) a delivery layer for real-time or preprocessed stream output. Each component should be explainable and replaceable; the system should not treat any single model as a black box, enabling model swapping (e.g., replacing one detection model with another) without redesigning the pipeline.
+
+\section{Expected Outcomes}
+The approach aims to deliver the following benefits:
+\begin{itemize}[leftmargin=*]
+  \item Reduced viewer disruption compared to pre-roll or mid-roll ads.
+  \item Integrated ad placements that maintain narrative continuity.
+  \new contextual advertising inventory derived from existing video surfaces.
+  \item Scalable framework applicable to streaming platforms, sports broadcasts, music videos, virtual events, and user-generated content platforms.
+\end{itemize}
+
+% Lit review and conclusion are skipped per instructions; they are reserved for the final report.
 
 \section{Benefits and Use Cases}
-This approach can benefit both viewers and advertisers. Viewers experience fewer interruptions, while advertisers gain placements that are visible within the content itself. Potential use cases include streaming platforms, sports broadcasts, music videos, virtual events, and user-generated video platforms.
-
-The method also supports contextual relevance. For example, a travel ad could appear on a bus-stop billboard in a city scene, or a beverage brand could appear on a cup in a cafe scene. Such placement can be less disruptive than a forced ad break when done with clear limits.
+This approach can benefit both viewers and advertisers. Viewers experience fewer interruptions, while advertisers gain placements that are visible within the content itself. Potential use cases include streaming platforms, sports broadcasts, music videos, virtual events, and user-generated video platforms. The method also supports contextual relevance: for example, a travel ad could appear on a bus-stop billboard in a city scene, or a beverage brand could appear on a cup in a cafe scene.
 
 \section{Challenges and Responsible Use}
 The concept requires careful handling of technical and ethical issues:
@@ -93,7 +93,6 @@ The concept requires careful handling of technical and ethical issues:
   \item \textbf{Privacy and safety:} Ad targeting and placement rules must follow applicable privacy, brand-safety, and platform policies.
 \end{itemize}
 
-\section{Conclusion}
-Non-intrusive in-video object advertising offers a concept for integrating ads into video scenes without interrupting playback. By placing ads on suitable objects and rendering them naturally, the approach aims to preserve viewer experience while creating new advertising inventory. The next step is to prototype object/surface placement on sample videos and evaluate viewer acceptance, placement quality, and technical performance.
+% Conclusion is skipped per instructions; reserved for the final report.
 
 \end{document}
